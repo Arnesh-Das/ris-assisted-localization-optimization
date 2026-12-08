@@ -68,6 +68,37 @@ Run `main_simulation` to generate the figures in `src/results/`, and add them he
     └── apply_dnn_correction.m     apply the trained DNN to SSA estimates
 ```
 
+## 📊 Simulation Results
+
+The proposed RIS-assisted localization framework was evaluated using MATLAB simulations. The following figures compare Grid Search, Sparrow Search Algorithm (SSA), and SSA with DNN-based error correction.
+
+### 1. Localization: Grid Search vs SSA
+
+![Grid Search vs SSA](results/localization_grid_vs_ssa.png)
+
+### 2. RMSE vs SNR
+
+![RMSE vs SNR](results/rmse_vs_snr.png)
+
+### 3. Cumulative Distribution Function of Localization Error
+
+![Localization Error CDF](results/error_cdf.png)
+
+### 4. RMSE vs Number of RIS Elements
+
+![RMSE vs RIS Elements](results/rmse_vs_ris_elements.png)
+
+### 5. RMSE vs Number of Snapshots
+
+![RMSE vs Number of Snapshots](results/rmse_vs_snapshots.png)
+
+### Key Observations
+
+- SSA + DNN achieved a held-out test-set RMSE of 0.344 m, compared with 0.672 m for SSA alone.
+- The DNN-based correction reduced held-out test RMSE by approximately 48.8%.
+- SSA required approximately 34.1% fewer metric evaluations than Grid Search in the single-UE demonstration.
+- Localization performance generally improved with increasing RIS elements, although results varied between algorithms.
+
 ## Limitations
 
 Simulation only (2-D, single UE, one RIS, known BS-RIS link). The mismatch and multipath models are simplified, and the DNN is trained and tested on the same simulated distribution.
